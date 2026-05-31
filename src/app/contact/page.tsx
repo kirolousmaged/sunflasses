@@ -1,12 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import type { Metadata } from 'next'
 import { MapPin, EnvelopeSimple, Phone } from '@phosphor-icons/react'
 import Divider from '@/components/ui/Divider'
-
-// Note: metadata cannot be exported from a 'use client' component,
-// so this page is client-only. For SSR metadata use a wrapper.
 
 export default function ContactPage() {
   const [form, setForm] = useState({ name: '', email: '', message: '' })

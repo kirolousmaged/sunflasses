@@ -7,7 +7,7 @@ import Divider from '@/components/ui/Divider'
 import { JOURNAL_POSTS } from '@/lib/data'
 
 interface Props {
-  params: { slug: string }
+  params: Promise<{ slug: string }>
 }
 
 export async function generateStaticParams() {
@@ -15,16 +15,18 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const post = JOURNAL_POSTS.find((p) => p.slug === params.slug)
+  const { slug } = await params
+  const post = JOURNAL_POSTS.find((p) => p.slug === slug)
   if (!post) return { title: 'Journal — BOUTIQ' }
   return { title: `${post.title} — BOUTIQ`, description: post.excerpt }
 }
 
-export default function JournalPostPage({ params }: Props) {
-  const post = JOURNAL_POSTS.find((p) => p.slug === params.slug)
+export default async function JournalPostPage({ params }: Props) {
+  const { slug } = await params
+  const post = JOURNAL_POSTS.find((p) => p.slug === slug)
   if (!post) notFound()
 
-  const related = JOURNAL_POSTS.filter((p) => p.slug !== params.slug).slice(0, 3)
+  const related = JOURNAL_POSTS.filter((p) => p.slug !== slug).slice(0, 3)
 
   return (
     <div className="w-full">

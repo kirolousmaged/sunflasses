@@ -2,10 +2,7 @@ import type { Metadata } from 'next'
 import { Urbanist } from 'next/font/google'
 import './globals.css'
 import { CartProvider } from '@/context/CartContext'
-import Navbar from '@/components/layout/Navbar'
-import Footer from '@/components/layout/Footer'
-import CartDrawer from '@/components/modals/CartDrawer'
-import PopupModal from '@/components/modals/PopupModal'
+import StoreLayout from '@/components/layout/StoreLayout'
 
 const urbanist = Urbanist({
   subsets: ['latin'],
@@ -31,11 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={urbanist.variable}>
       <body className="font-urbanist bg-boutiq-bg text-boutiq-black antialiased">
         <CartProvider>
-          <Navbar />
-          <main>{children}</main>
-          <Footer />
-          <CartDrawer />
-          <PopupModal />
+          <StoreLayout>{children}</StoreLayout>
         </CartProvider>
       </body>
     </html>

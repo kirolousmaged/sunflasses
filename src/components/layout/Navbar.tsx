@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { AnimatePresence, motion } from 'framer-motion'
-import { List, X, ShoppingBag } from '@phosphor-icons/react'
+import { List, X, ShoppingBag, UserCircle } from '@phosphor-icons/react'
 import { useCart } from '@/context/CartContext'
 import { cn } from '@/lib/utils'
 
@@ -69,7 +69,11 @@ export default function Navbar() {
           })}
         </div>
 
-        {/* Cart */}
+        {/* Right: Account + Cart */}
+        <div className="flex items-center gap-4">
+        <Link href="/account" className="text-boutiq-black hover:text-boutiq-gray60 transition-colors" aria-label="Account">
+          <UserCircle size={24} />
+        </Link>
         <button
           onClick={openCart}
           className="relative flex items-center gap-1 text-boutiq-black hover:text-boutiq-gray60 transition-colors"
@@ -82,6 +86,7 @@ export default function Navbar() {
             </span>
           )}
         </button>
+        </div>
       </nav>
 
       {/* Mobile */}

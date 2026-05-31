@@ -141,9 +141,13 @@ export default function CartDrawer() {
                 <p className="font-urbanist text-[14px] text-boutiq-gray60">
                   Shipping and taxes calculated at checkout.
                 </p>
-                <button className="w-full h-12 bg-boutiq-black text-white font-urbanist font-medium text-base hover:bg-boutiq-hover transition-colors">
+                <Link
+                  href="/checkout"
+                  onClick={closeCart}
+                  className="w-full h-12 bg-boutiq-black text-white font-urbanist font-medium text-base hover:bg-boutiq-hover transition-colors flex items-center justify-center"
+                >
                   Checkout
-                </button>
+                </Link>
                 <button
                   onClick={closeCart}
                   className="w-full h-12 border border-boutiq-gray15 text-boutiq-black font-urbanist font-medium text-base hover:border-boutiq-black transition-colors"
