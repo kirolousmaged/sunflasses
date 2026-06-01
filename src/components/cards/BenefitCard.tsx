@@ -1,34 +1,12 @@
+import { Lock, ArrowUUpLeft, Package, Headset } from '@phosphor-icons/react/dist/ssr'
 import { cn } from '@/lib/utils'
 
-// Simple SVG icons to avoid SSR issues with phosphor icons
-const ICONS: Record<string, React.FC<{ size: number; color: string }>> = {
-  'money-wavy': ({ size, color }) => (
-    <svg width={size} height={size} viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M128 72a56 56 0 1 0 56 56 56.06 56.06 0 0 0-56-56Zm0 96a40 40 0 1 1 40-40 40 40 0 0 1-40 40Z" fill={color} opacity="0.4"/>
-      <path d="M128 136a8 8 0 0 1-8-8v-8h-8a8 8 0 0 1 0-16h16a8 8 0 0 1 8 8v16a8 8 0 0 1-8 8Z" fill={color}/>
-    </svg>
-  ),
-  'arrow-u-up-left': ({ size, color }) => (
-    <svg width={size} height={size} viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M200 152a72 72 0 0 1-144 0V88" stroke={color} strokeWidth="16" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
-      <path d="M88 40L40 88l48 48" stroke={color} strokeWidth="16" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
-    </svg>
-  ),
-  package: ({ size, color }) => (
-    <svg width={size} height={size} viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M224 88l-96 56-96-56" stroke={color} strokeWidth="16" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
-      <path d="M128 144v72" stroke={color} strokeWidth="16" strokeLinecap="round" strokeLinejoin="round"/>
-      <path d="M32 88v80a8 8 0 0 0 4 7l88 48a8 8 0 0 0 8 0l88-48a8 8 0 0 0 4-7V88L128 40Z" stroke={color} strokeWidth="16" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
-      <path d="M80 64l96 40" stroke={color} strokeWidth="16" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>
-  ),
-  headset: ({ size, color }) => (
-    <svg width={size} height={size} viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M128 32a96 96 0 0 0-96 96v40a24 24 0 0 0 24 24h8a24 24 0 0 0 24-24v-24a24 24 0 0 0-24-24h-8a97 97 0 0 1 0-24h8a24 24 0 0 0 24-24V72" stroke={color} strokeWidth="16" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
-      <path d="M224 168v-40a96 96 0 0 0-96-96" stroke={color} strokeWidth="16" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
-    </svg>
-  ),
-}
+const ICONS = {
+  'money-wavy': Lock,
+  'arrow-u-up-left': ArrowUUpLeft,
+  package: Package,
+  headset: Headset,
+} as const
 
 interface BenefitCardProps {
   title: string
@@ -45,7 +23,7 @@ export default function BenefitCard({
   className,
   height = 396,
 }: BenefitCardProps) {
-  const Icon = ICONS[iconName] ?? ICONS['package']
+  const Icon = ICONS[iconName as keyof typeof ICONS] ?? Package
 
   return (
     <div

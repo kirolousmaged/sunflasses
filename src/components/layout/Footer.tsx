@@ -155,15 +155,6 @@ export default function Footer() {
             >
               Privacy
             </Link>
-            <span className="w-0.5 h-0.5 rounded-full bg-boutiq-gray30" />
-            <Link
-              href="https://www.framer.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-urbanist font-normal text-[14px] text-boutiq-gray60 hover:text-boutiq-black transition-colors"
-            >
-              Powered by Framer
-            </Link>
           </div>
         </div>
       </div>
